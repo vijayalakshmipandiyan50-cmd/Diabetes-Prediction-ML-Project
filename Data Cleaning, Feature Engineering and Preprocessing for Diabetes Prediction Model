@@ -1,0 +1,714 @@
+{
+ "cells": [
+  {
+   "cell_type": "code",
+   "execution_count": 2,
+   "id": "07e1b663-c669-4b4e-a51d-c4e21adbbc5a",
+   "metadata": {},
+   "outputs": [],
+   "source": [
+    "import pandas as pd\n",
+    "df = pd.read_csv(\"C:\\\\Users\\\\user\\\\Downloads\\\\diabetes.csv\")"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 3,
+   "id": "6271b496-2632-4b8b-b290-233f9aab4c75",
+   "metadata": {},
+   "outputs": [
+    {
+     "data": {
+      "text/html": [
+       "<div>\n",
+       "<style scoped>\n",
+       "    .dataframe tbody tr th:only-of-type {\n",
+       "        vertical-align: middle;\n",
+       "    }\n",
+       "\n",
+       "    .dataframe tbody tr th {\n",
+       "        vertical-align: top;\n",
+       "    }\n",
+       "\n",
+       "    .dataframe thead th {\n",
+       "        text-align: right;\n",
+       "    }\n",
+       "</style>\n",
+       "<table border=\"1\" class=\"dataframe\">\n",
+       "  <thead>\n",
+       "    <tr style=\"text-align: right;\">\n",
+       "      <th></th>\n",
+       "      <th>Pregnancies</th>\n",
+       "      <th>Glucose</th>\n",
+       "      <th>BloodPressure</th>\n",
+       "      <th>SkinThickness</th>\n",
+       "      <th>Insulin</th>\n",
+       "      <th>BMI</th>\n",
+       "      <th>DiabetesPedigreeFunction</th>\n",
+       "      <th>Age</th>\n",
+       "      <th>Outcome</th>\n",
+       "    </tr>\n",
+       "  </thead>\n",
+       "  <tbody>\n",
+       "    <tr>\n",
+       "      <th>0</th>\n",
+       "      <td>6</td>\n",
+       "      <td>148</td>\n",
+       "      <td>72</td>\n",
+       "      <td>35</td>\n",
+       "      <td>0</td>\n",
+       "      <td>33.6</td>\n",
+       "      <td>0.627</td>\n",
+       "      <td>50</td>\n",
+       "      <td>1</td>\n",
+       "    </tr>\n",
+       "    <tr>\n",
+       "      <th>1</th>\n",
+       "      <td>1</td>\n",
+       "      <td>85</td>\n",
+       "      <td>66</td>\n",
+       "      <td>29</td>\n",
+       "      <td>0</td>\n",
+       "      <td>26.6</td>\n",
+       "      <td>0.351</td>\n",
+       "      <td>31</td>\n",
+       "      <td>0</td>\n",
+       "    </tr>\n",
+       "    <tr>\n",
+       "      <th>2</th>\n",
+       "      <td>8</td>\n",
+       "      <td>183</td>\n",
+       "      <td>64</td>\n",
+       "      <td>0</td>\n",
+       "      <td>0</td>\n",
+       "      <td>23.3</td>\n",
+       "      <td>0.672</td>\n",
+       "      <td>32</td>\n",
+       "      <td>1</td>\n",
+       "    </tr>\n",
+       "    <tr>\n",
+       "      <th>3</th>\n",
+       "      <td>1</td>\n",
+       "      <td>89</td>\n",
+       "      <td>66</td>\n",
+       "      <td>23</td>\n",
+       "      <td>94</td>\n",
+       "      <td>28.1</td>\n",
+       "      <td>0.167</td>\n",
+       "      <td>21</td>\n",
+       "      <td>0</td>\n",
+       "    </tr>\n",
+       "    <tr>\n",
+       "      <th>4</th>\n",
+       "      <td>0</td>\n",
+       "      <td>137</td>\n",
+       "      <td>40</td>\n",
+       "      <td>35</td>\n",
+       "      <td>168</td>\n",
+       "      <td>43.1</td>\n",
+       "      <td>2.288</td>\n",
+       "      <td>33</td>\n",
+       "      <td>1</td>\n",
+       "    </tr>\n",
+       "  </tbody>\n",
+       "</table>\n",
+       "</div>"
+      ],
+      "text/plain": [
+       "   Pregnancies  Glucose  BloodPressure  SkinThickness  Insulin   BMI  \\\n",
+       "0            6      148             72             35        0  33.6   \n",
+       "1            1       85             66             29        0  26.6   \n",
+       "2            8      183             64              0        0  23.3   \n",
+       "3            1       89             66             23       94  28.1   \n",
+       "4            0      137             40             35      168  43.1   \n",
+       "\n",
+       "   DiabetesPedigreeFunction  Age  Outcome  \n",
+       "0                     0.627   50        1  \n",
+       "1                     0.351   31        0  \n",
+       "2                     0.672   32        1  \n",
+       "3                     0.167   21        0  \n",
+       "4                     2.288   33        1  "
+      ]
+     },
+     "execution_count": 3,
+     "metadata": {},
+     "output_type": "execute_result"
+    }
+   ],
+   "source": [
+    "df.head()"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 4,
+   "id": "0d57ef92-884c-4533-9eba-62edacea7bba",
+   "metadata": {},
+   "outputs": [
+    {
+     "data": {
+      "text/plain": [
+       "Pregnancies                 0\n",
+       "Glucose                     0\n",
+       "BloodPressure               0\n",
+       "SkinThickness               0\n",
+       "Insulin                     0\n",
+       "BMI                         0\n",
+       "DiabetesPedigreeFunction    0\n",
+       "Age                         0\n",
+       "Outcome                     0\n",
+       "dtype: int64"
+      ]
+     },
+     "execution_count": 4,
+     "metadata": {},
+     "output_type": "execute_result"
+    }
+   ],
+   "source": [
+    "df.isnull().sum()"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 6,
+   "id": "3288e04d-6b9f-4154-a579-8bc937982a2a",
+   "metadata": {},
+   "outputs": [
+    {
+     "data": {
+      "text/plain": [
+       "Glucose            5\n",
+       "BloodPressure     35\n",
+       "SkinThickness    227\n",
+       "Insulin          374\n",
+       "BMI               11\n",
+       "dtype: int64"
+      ]
+     },
+     "execution_count": 6,
+     "metadata": {},
+     "output_type": "execute_result"
+    }
+   ],
+   "source": [
+    "(df[[\"Glucose\",\"BloodPressure\",\"SkinThickness\",\"Insulin\",\"BMI\"]]== 0).sum()"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 9,
+   "id": "a3283d83-7ea2-413b-ae95-a0be611346ea",
+   "metadata": {},
+   "outputs": [],
+   "source": [
+    "import numpy as np\n",
+    "cols =[\"Glucose\",\"BloodPressure\",\"SkinThickness\",\"Insulin\",\"BMI\"]\n",
+    "df[cols] = df[cols].replace(0,np.nan)"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 10,
+   "id": "f4b90cb7-0c04-409c-b222-c7e9c94c21ba",
+   "metadata": {},
+   "outputs": [
+    {
+     "data": {
+      "text/plain": [
+       "Pregnancies                   0\n",
+       "Glucose                       5\n",
+       "BloodPressure                35\n",
+       "SkinThickness               227\n",
+       "Insulin                     374\n",
+       "BMI                          11\n",
+       "DiabetesPedigreeFunction      0\n",
+       "Age                           0\n",
+       "Outcome                       0\n",
+       "dtype: int64"
+      ]
+     },
+     "execution_count": 10,
+     "metadata": {},
+     "output_type": "execute_result"
+    }
+   ],
+   "source": [
+    "df.isnull().sum()"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 11,
+   "id": "fda5fe2b-c950-4a03-8465-38e079e5d633",
+   "metadata": {},
+   "outputs": [],
+   "source": [
+    "df.fillna(df.median(), inplace=True)"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 12,
+   "id": "a56253c8-e892-469e-afc2-672478a90245",
+   "metadata": {},
+   "outputs": [
+    {
+     "data": {
+      "text/plain": [
+       "Pregnancies                 0\n",
+       "Glucose                     0\n",
+       "BloodPressure               0\n",
+       "SkinThickness               0\n",
+       "Insulin                     0\n",
+       "BMI                         0\n",
+       "DiabetesPedigreeFunction    0\n",
+       "Age                         0\n",
+       "Outcome                     0\n",
+       "dtype: int64"
+      ]
+     },
+     "execution_count": 12,
+     "metadata": {},
+     "output_type": "execute_result"
+    }
+   ],
+   "source": [
+    "df.isnull().sum()"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 13,
+   "id": "8929afc5-6210-4389-9eae-8817a45502e8",
+   "metadata": {},
+   "outputs": [
+    {
+     "data": {
+      "text/html": [
+       "<div>\n",
+       "<style scoped>\n",
+       "    .dataframe tbody tr th:only-of-type {\n",
+       "        vertical-align: middle;\n",
+       "    }\n",
+       "\n",
+       "    .dataframe tbody tr th {\n",
+       "        vertical-align: top;\n",
+       "    }\n",
+       "\n",
+       "    .dataframe thead th {\n",
+       "        text-align: right;\n",
+       "    }\n",
+       "</style>\n",
+       "<table border=\"1\" class=\"dataframe\">\n",
+       "  <thead>\n",
+       "    <tr style=\"text-align: right;\">\n",
+       "      <th></th>\n",
+       "      <th>Pregnancies</th>\n",
+       "      <th>Glucose</th>\n",
+       "      <th>BloodPressure</th>\n",
+       "      <th>SkinThickness</th>\n",
+       "      <th>Insulin</th>\n",
+       "      <th>BMI</th>\n",
+       "      <th>DiabetesPedigreeFunction</th>\n",
+       "      <th>Age</th>\n",
+       "      <th>Outcome</th>\n",
+       "    </tr>\n",
+       "  </thead>\n",
+       "  <tbody>\n",
+       "    <tr>\n",
+       "      <th>count</th>\n",
+       "      <td>768.000000</td>\n",
+       "      <td>768.000000</td>\n",
+       "      <td>768.000000</td>\n",
+       "      <td>768.000000</td>\n",
+       "      <td>768.000000</td>\n",
+       "      <td>768.000000</td>\n",
+       "      <td>768.000000</td>\n",
+       "      <td>768.000000</td>\n",
+       "      <td>768.000000</td>\n",
+       "    </tr>\n",
+       "    <tr>\n",
+       "      <th>mean</th>\n",
+       "      <td>3.845052</td>\n",
+       "      <td>121.656250</td>\n",
+       "      <td>72.386719</td>\n",
+       "      <td>29.108073</td>\n",
+       "      <td>140.671875</td>\n",
+       "      <td>32.455208</td>\n",
+       "      <td>0.471876</td>\n",
+       "      <td>33.240885</td>\n",
+       "      <td>0.348958</td>\n",
+       "    </tr>\n",
+       "    <tr>\n",
+       "      <th>std</th>\n",
+       "      <td>3.369578</td>\n",
+       "      <td>30.438286</td>\n",
+       "      <td>12.096642</td>\n",
+       "      <td>8.791221</td>\n",
+       "      <td>86.383060</td>\n",
+       "      <td>6.875177</td>\n",
+       "      <td>0.331329</td>\n",
+       "      <td>11.760232</td>\n",
+       "      <td>0.476951</td>\n",
+       "    </tr>\n",
+       "    <tr>\n",
+       "      <th>min</th>\n",
+       "      <td>0.000000</td>\n",
+       "      <td>44.000000</td>\n",
+       "      <td>24.000000</td>\n",
+       "      <td>7.000000</td>\n",
+       "      <td>14.000000</td>\n",
+       "      <td>18.200000</td>\n",
+       "      <td>0.078000</td>\n",
+       "      <td>21.000000</td>\n",
+       "      <td>0.000000</td>\n",
+       "    </tr>\n",
+       "    <tr>\n",
+       "      <th>25%</th>\n",
+       "      <td>1.000000</td>\n",
+       "      <td>99.750000</td>\n",
+       "      <td>64.000000</td>\n",
+       "      <td>25.000000</td>\n",
+       "      <td>121.500000</td>\n",
+       "      <td>27.500000</td>\n",
+       "      <td>0.243750</td>\n",
+       "      <td>24.000000</td>\n",
+       "      <td>0.000000</td>\n",
+       "    </tr>\n",
+       "    <tr>\n",
+       "      <th>50%</th>\n",
+       "      <td>3.000000</td>\n",
+       "      <td>117.000000</td>\n",
+       "      <td>72.000000</td>\n",
+       "      <td>29.000000</td>\n",
+       "      <td>125.000000</td>\n",
+       "      <td>32.300000</td>\n",
+       "      <td>0.372500</td>\n",
+       "      <td>29.000000</td>\n",
+       "      <td>0.000000</td>\n",
+       "    </tr>\n",
+       "    <tr>\n",
+       "      <th>75%</th>\n",
+       "      <td>6.000000</td>\n",
+       "      <td>140.250000</td>\n",
+       "      <td>80.000000</td>\n",
+       "      <td>32.000000</td>\n",
+       "      <td>127.250000</td>\n",
+       "      <td>36.600000</td>\n",
+       "      <td>0.626250</td>\n",
+       "      <td>41.000000</td>\n",
+       "      <td>1.000000</td>\n",
+       "    </tr>\n",
+       "    <tr>\n",
+       "      <th>max</th>\n",
+       "      <td>17.000000</td>\n",
+       "      <td>199.000000</td>\n",
+       "      <td>122.000000</td>\n",
+       "      <td>99.000000</td>\n",
+       "      <td>846.000000</td>\n",
+       "      <td>67.100000</td>\n",
+       "      <td>2.420000</td>\n",
+       "      <td>81.000000</td>\n",
+       "      <td>1.000000</td>\n",
+       "    </tr>\n",
+       "  </tbody>\n",
+       "</table>\n",
+       "</div>"
+      ],
+      "text/plain": [
+       "       Pregnancies     Glucose  BloodPressure  SkinThickness     Insulin  \\\n",
+       "count   768.000000  768.000000     768.000000     768.000000  768.000000   \n",
+       "mean      3.845052  121.656250      72.386719      29.108073  140.671875   \n",
+       "std       3.369578   30.438286      12.096642       8.791221   86.383060   \n",
+       "min       0.000000   44.000000      24.000000       7.000000   14.000000   \n",
+       "25%       1.000000   99.750000      64.000000      25.000000  121.500000   \n",
+       "50%       3.000000  117.000000      72.000000      29.000000  125.000000   \n",
+       "75%       6.000000  140.250000      80.000000      32.000000  127.250000   \n",
+       "max      17.000000  199.000000     122.000000      99.000000  846.000000   \n",
+       "\n",
+       "              BMI  DiabetesPedigreeFunction         Age     Outcome  \n",
+       "count  768.000000                768.000000  768.000000  768.000000  \n",
+       "mean    32.455208                  0.471876   33.240885    0.348958  \n",
+       "std      6.875177                  0.331329   11.760232    0.476951  \n",
+       "min     18.200000                  0.078000   21.000000    0.000000  \n",
+       "25%     27.500000                  0.243750   24.000000    0.000000  \n",
+       "50%     32.300000                  0.372500   29.000000    0.000000  \n",
+       "75%     36.600000                  0.626250   41.000000    1.000000  \n",
+       "max     67.100000                  2.420000   81.000000    1.000000  "
+      ]
+     },
+     "execution_count": 13,
+     "metadata": {},
+     "output_type": "execute_result"
+    }
+   ],
+   "source": [
+    "df.describe()"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 14,
+   "id": "a0bb3c65-a9df-4ac4-b06a-2bbc963f302e",
+   "metadata": {},
+   "outputs": [
+    {
+     "data": {
+      "image/png": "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+p9ip7y8XLZt65JLLtH777+vtLQ0Z198fLy6d+/O77cBAAAx5X+Knd69e0uSTpw40SaLAQAAiLQW/wblTz/9VFu2bFFVVVWz+PnjH//Y6oUBAABEQoti55lnntHdd9+t1NRUeb1eWZbl7LMsi9gBAAAxo0Wx8/DDD+uRRx7R/PnzI70eAACAiGrR79mprq7WrbfeGum1AAAARFyLYufWW29VcXFxpNcCAAAQcS36GKtPnz564IEHtH37dvXr10+dOnUK2//b3/42IosDAABorRbFzsqVK9W1a1eVlpaqtLQ0bJ9lWcQOAACIGS2KnfLy8kivAwDOaVn3PR/tJQAxp+yxO6K9BEktvGcHAADgXNGiKzt33nnnj+5fvXp1ixYDAAAQaS2Knerq6rDHjY2N2rNnj7799tvT/oFQAACAaGlR7BQVFTUbO3HihGbMmKFLLrmk1YsCAACIlIjds9OhQwf97ne/09KlSyN1SAAAgFaL6A3KBw8e1Pfffx/JQwIAALRKiz7Gmj17dthj27ZVWVmp119/XVOmTInIwgAAACKhRbHz4Ycfhj3u0KGD0tLS9Pjjj//kN7UAAADaU4ti5+233470OgAAANpEi2LnpK+++kqffPKJLMvSZZddprS0tEitCwAAICJadIPysWPHdOedd6pHjx4aMmSIbrjhBvl8PuXm5ur48eORXiMAAECLtSh2Zs+erdLSUv3jH//Qt99+q2+//VavvvqqSktLNWfOnEivEQAAoMVa9DHW3//+d7300ksaNmyYM/aLX/xCCQkJmjBhglasWBGp9QEAALRKi67sHD9+XB6Pp9l49+7d+RgLAADElBbFzqBBg/Tggw/qu+++c8bq6+v10EMPadCgQRFbHAAAQGu16GOsZcuWacyYMerZs6f69+8vy7K0a9cuuVwuFRcXR3qNAAAALdai2OnXr58OHDigdevW6eOPP5Zt27rttts0efJkJSQkRHqNAAAALdai2CkoKJDH49FvfvObsPHVq1frq6++0vz58yOyOAAAgNZq0T07Tz/9tH72s581G+/bt6+eeuqpVi8KAAAgUloUO4FAQD169Gg2npaWpsrKylYvCgAAIFJaFDt+v1/vvfdes/H33ntPPp+v1YsCAACIlBbds3PXXXcpLy9PjY2NGjFihCTprbfe0rx58/gNygAAIKa0KHbmzZuno0eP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",
+      "text/plain": [
+       "<Figure size 640x480 with 1 Axes>"
+      ]
+     },
+     "metadata": {},
+     "output_type": "display_data"
+    }
+   ],
+   "source": [
+    "import seaborn as sns\n",
+    "import matplotlib.pyplot as plt\n",
+    "sns.countplot(x=\"Outcome\",data=df)\n",
+    "plt.show()"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 15,
+   "id": "4d666932-f879-42a0-b3e2-0f0895fb66d4",
+   "metadata": {},
+   "outputs": [],
+   "source": [
+    "df.to_csv(\"diabetes_cleaned.csv\",index=False)"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 17,
+   "id": "020ea04e-7d57-45df-9113-7cc3545dc530",
+   "metadata": {},
+   "outputs": [
+    {
+     "data": {
+      "text/html": [
+       "<div>\n",
+       "<style scoped>\n",
+       "    .dataframe tbody tr th:only-of-type {\n",
+       "        vertical-align: middle;\n",
+       "    }\n",
+       "\n",
+       "    .dataframe tbody tr th {\n",
+       "        vertical-align: top;\n",
+       "    }\n",
+       "\n",
+       "    .dataframe thead th {\n",
+       "        text-align: right;\n",
+       "    }\n",
+       "</style>\n",
+       "<table border=\"1\" class=\"dataframe\">\n",
+       "  <thead>\n",
+       "    <tr style=\"text-align: right;\">\n",
+       "      <th></th>\n",
+       "      <th>Pregnancies</th>\n",
+       "      <th>Glucose</th>\n",
+       "      <th>BloodPressure</th>\n",
+       "      <th>SkinThickness</th>\n",
+       "      <th>Insulin</th>\n",
+       "      <th>BMI</th>\n",
+       "      <th>DiabetesPedigreeFunction</th>\n",
+       "      <th>Age</th>\n",
+       "      <th>Outcome</th>\n",
+       "    </tr>\n",
+       "  </thead>\n",
+       "  <tbody>\n",
+       "    <tr>\n",
+       "      <th>count</th>\n",
+       "      <td>768.000000</td>\n",
+       "      <td>768.000000</td>\n",
+       "      <td>768.000000</td>\n",
+       "      <td>768.000000</td>\n",
+       "      <td>768.000000</td>\n",
+       "      <td>768.000000</td>\n",
+       "      <td>768.000000</td>\n",
+       "      <td>768.000000</td>\n",
+       "      <td>768.000000</td>\n",
+       "    </tr>\n",
+       "    <tr>\n",
+       "      <th>mean</th>\n",
+       "      <td>3.845052</td>\n",
+       "      <td>121.656250</td>\n",
+       "      <td>72.386719</td>\n",
+       "      <td>29.108073</td>\n",
+       "      <td>140.671875</td>\n",
+       "      <td>32.455208</td>\n",
+       "      <td>0.471876</td>\n",
+       "      <td>33.240885</td>\n",
+       "      <td>0.348958</td>\n",
+       "    </tr>\n",
+       "    <tr>\n",
+       "      <th>std</th>\n",
+       "      <td>3.369578</td>\n",
+       "      <td>30.438286</td>\n",
+       "      <td>12.096642</td>\n",
+       "      <td>8.791221</td>\n",
+       "      <td>86.383060</td>\n",
+       "      <td>6.875177</td>\n",
+       "      <td>0.331329</td>\n",
+       "      <td>11.760232</td>\n",
+       "      <td>0.476951</td>\n",
+       "    </tr>\n",
+       "    <tr>\n",
+       "      <th>min</th>\n",
+       "      <td>0.000000</td>\n",
+       "      <td>44.000000</td>\n",
+       "      <td>24.000000</td>\n",
+       "      <td>7.000000</td>\n",
+       "      <td>14.000000</td>\n",
+       "      <td>18.200000</td>\n",
+       "      <td>0.078000</td>\n",
+       "      <td>21.000000</td>\n",
+       "      <td>0.000000</td>\n",
+       "    </tr>\n",
+       "    <tr>\n",
+       "      <th>25%</th>\n",
+       "      <td>1.000000</td>\n",
+       "      <td>99.750000</td>\n",
+       "      <td>64.000000</td>\n",
+       "      <td>25.000000</td>\n",
+       "      <td>121.500000</td>\n",
+       "      <td>27.500000</td>\n",
+       "      <td>0.243750</td>\n",
+       "      <td>24.000000</td>\n",
+       "      <td>0.000000</td>\n",
+       "    </tr>\n",
+       "    <tr>\n",
+       "      <th>50%</th>\n",
+       "      <td>3.000000</td>\n",
+       "      <td>117.000000</td>\n",
+       "      <td>72.000000</td>\n",
+       "      <td>29.000000</td>\n",
+       "      <td>125.000000</td>\n",
+       "      <td>32.300000</td>\n",
+       "      <td>0.372500</td>\n",
+       "      <td>29.000000</td>\n",
+       "      <td>0.000000</td>\n",
+       "    </tr>\n",
+       "    <tr>\n",
+       "      <th>75%</th>\n",
+       "      <td>6.000000</td>\n",
+       "      <td>140.250000</td>\n",
+       "      <td>80.000000</td>\n",
+       "      <td>32.000000</td>\n",
+       "      <td>127.250000</td>\n",
+       "      <td>36.600000</td>\n",
+       "      <td>0.626250</td>\n",
+       "      <td>41.000000</td>\n",
+       "      <td>1.000000</td>\n",
+       "    </tr>\n",
+       "    <tr>\n",
+       "      <th>max</th>\n",
+       "      <td>17.000000</td>\n",
+       "      <td>199.000000</td>\n",
+       "      <td>122.000000</td>\n",
+       "      <td>99.000000</td>\n",
+       "      <td>846.000000</td>\n",
+       "      <td>67.100000</td>\n",
+       "      <td>2.420000</td>\n",
+       "      <td>81.000000</td>\n",
+       "      <td>1.000000</td>\n",
+       "    </tr>\n",
+       "  </tbody>\n",
+       "</table>\n",
+       "</div>"
+      ],
+      "text/plain": [
+       "       Pregnancies     Glucose  BloodPressure  SkinThickness     Insulin  \\\n",
+       "count   768.000000  768.000000     768.000000     768.000000  768.000000   \n",
+       "mean      3.845052  121.656250      72.386719      29.108073  140.671875   \n",
+       "std       3.369578   30.438286      12.096642       8.791221   86.383060   \n",
+       "min       0.000000   44.000000      24.000000       7.000000   14.000000   \n",
+       "25%       1.000000   99.750000      64.000000      25.000000  121.500000   \n",
+       "50%       3.000000  117.000000      72.000000      29.000000  125.000000   \n",
+       "75%       6.000000  140.250000      80.000000      32.000000  127.250000   \n",
+       "max      17.000000  199.000000     122.000000      99.000000  846.000000   \n",
+       "\n",
+       "              BMI  DiabetesPedigreeFunction         Age     Outcome  \n",
+       "count  768.000000                768.000000  768.000000  768.000000  \n",
+       "mean    32.455208                  0.471876   33.240885    0.348958  \n",
+       "std      6.875177                  0.331329   11.760232    0.476951  \n",
+       "min     18.200000                  0.078000   21.000000    0.000000  \n",
+       "25%     27.500000                  0.243750   24.000000    0.000000  \n",
+       "50%     32.300000                  0.372500   29.000000    0.000000  \n",
+       "75%     36.600000                  0.626250   41.000000    1.000000  \n",
+       "max     67.100000                  2.420000   81.000000    1.000000  "
+      ]
+     },
+     "execution_count": 17,
+     "metadata": {},
+     "output_type": "execute_result"
+    }
+   ],
+   "source": [
+    "df.describe()"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 21,
+   "id": "21253889-7a9d-4971-ae74-2394e222d884",
+   "metadata": {},
+   "outputs": [
+    {
+     "data": {
+      "text/plain": [
+       "Pregnancies                  17.00\n",
+       "Glucose                     199.00\n",
+       "BloodPressure               122.00\n",
+       "SkinThickness                99.00\n",
+       "Insulin                     846.00\n",
+       "BMI                          67.10\n",
+       "DiabetesPedigreeFunction      2.42\n",
+       "Age                          81.00\n",
+       "Outcome                       1.00\n",
+       "dtype: float64"
+      ]
+     },
+     "execution_count": 21,
+     "metadata": {},
+     "output_type": "execute_result"
+    }
+   ],
+   "source": [
+    "df.max()"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": null,
+   "id": "0745c319-dc96-45fe-96a4-6a32deecdf8c",
+   "metadata": {},
+   "outputs": [],
+   "source": []
+  }
+ ],
+ "metadata": {
+  "kernelspec": {
+   "display_name": "Python [conda env:base] *",
+   "language": "python",
+   "name": "conda-base-py"
+  },
+  "language_info": {
+   "codemirror_mode": {
+    "name": "ipython",
+    "version": 3
+   },
+   "file_extension": ".py",
+   "mimetype": "text/x-python",
+   "name": "python",
+   "nbconvert_exporter": "python",
+   "pygments_lexer": "ipython3",
+   "version": "3.13.5"
+  }
+ },
+ "nbformat": 4,
+ "nbformat_minor": 5
+}
